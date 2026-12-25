@@ -46,3 +46,6 @@ build/
 ai-engineering-mcp/node_modules/
 ai-engineering-mcp/audit-log/
 ai-engineering-mcp/config/budgets.json
+
+# Local fork cache written by Hardhat fork tests
+edr-cache/
