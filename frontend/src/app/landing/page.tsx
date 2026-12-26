@@ -44,13 +44,13 @@ const features = [
   },
   {
     icon: Shield,
-    title: "Secure & Audited",
-    description: "Built on battle-tested OpenZeppelin contracts with comprehensive security measures.",
+    title: "Open Source",
+    description: "Built on OpenZeppelin contracts. The code is public on GitHub.",
   },
   {
     icon: TrendingUp,
     title: "DeFi Integration",
-    description: "Access liquidity pools, yield farming, and advanced DeFi features within the ecosystem.",
+    description: "Liquidity pools are not open yet.",
   },
   {
     icon: BookOpen,
