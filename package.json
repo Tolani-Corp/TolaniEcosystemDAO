@@ -4,9 +4,11 @@
   "description": "Tolani Ecosystem DAO - Decentralized Governance for TUT Token",
   "main": "index.js",
   "type": "commonjs",
+  "packageManager": "pnpm@10.15.0",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
+    "ci:build": "hardhat compile && hardhat test",
     "coverage": "hardhat coverage",
     "deploy:tut:local": "hardhat run scripts/deploy-tut-token.js --network localhost",
     "deploy:tut:sepolia": "hardhat run scripts/deploy-tut-token.js --network sepolia",

@@ -1,0 +1,7 @@
+// Used only so Cloudflare Workers Builds can run this repo's checks.
+// There is no Worker to deploy. See docs/CLOUDFLARE_BUILDS.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tolani-ci",
+  "compatibility_date": "2026-12-25"
+}
