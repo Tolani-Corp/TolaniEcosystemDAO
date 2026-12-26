@@ -31,6 +31,8 @@ const Category = {
 };
 
 // Pool allocations (in TUT, 18 decimals)
+// These Sepolia test limits predate the operating agreement split in config.js.
+// TokenAllocator's categories cannot express that split, so do not reuse them on mainnet.
 const POOL_LIMITS = {
   [Category.TRAINING_REWARDS]: ethers.parseEther("10000000"),     // 10M TUT
   [Category.TASK_BOUNTIES]: ethers.parseEther("15000000"),        // 15M TUT

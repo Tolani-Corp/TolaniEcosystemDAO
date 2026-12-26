@@ -40,17 +40,17 @@ const features = [
   {
     icon: Coins,
     title: "Multi-Tier Staking",
-    description: "Earn rewards through flexible staking tiers. From Flexible to Diamond, choose your commitment level.",
+    description: "Staking is not open yet.",
   },
   {
     icon: Shield,
-    title: "Secure & Audited",
-    description: "Built on battle-tested OpenZeppelin contracts with comprehensive security measures.",
+    title: "Open Source",
+    description: "Built on OpenZeppelin contracts. The code is public on GitHub.",
   },
   {
     icon: TrendingUp,
     title: "DeFi Integration",
-    description: "Access liquidity pools, yield farming, and advanced DeFi features within the ecosystem.",
+    description: "Liquidity pools are not open yet.",
   },
   {
     icon: BookOpen,
@@ -64,19 +64,18 @@ const features = [
   },
 ];
 
+// Operating Agreement v1.0, section 3.4.
 const tokenomics = [
-  { label: "Training Rewards", percentage: 15, color: BRAND_COLORS.gold },
-  { label: "Task Bounties", percentage: 10, color: BRAND_COLORS.highlightTeal },
-  { label: "Ecosystem Grants", percentage: 20, color: BRAND_COLORS.circuit },
-  { label: "Community Incentives", percentage: 15, color: "#00CED1" },
-  { label: "Reserve", percentage: 10, color: "#20B2AA" },
-  { label: "Tolani Foundation", percentage: 15, color: BRAND_COLORS.baseTeal },
-  { label: "Liquidity & Staking", percentage: 15, color: "#008B8B" },
+  { label: "DAO Treasury", percentage: 40, color: BRAND_COLORS.gold },
+  { label: "Team & Advisors", percentage: 20, color: BRAND_COLORS.highlightTeal },
+  { label: "Ecosystem Development", percentage: 15, color: BRAND_COLORS.circuit },
+  { label: "Community Rewards", percentage: 15, color: "#00CED1" },
+  { label: "Liquidity Provision", percentage: 10, color: "#20B2AA" },
 ];
 
 const stats = [
-  { label: "Total Supply", value: "1,000,000,000", suffix: "TUT" },
-  { label: "Staking APY", value: "Up to 300%", suffix: "" },
+  { label: "Total Supply", value: "100,000,000", suffix: "TUT" },
+  { label: "Staking", value: "Not open yet", suffix: "" },
   { label: "Governance Power", value: "1 TUT", suffix: "= 1 Vote" },
   { label: "Networks", value: "Ethereum", suffix: "+ L2s" },
 ];
@@ -293,7 +292,7 @@ export default function LandingPage() {
                 {/* Center Text */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <p className="text-4xl font-bold text-[#E5C64B]">1B</p>
+                    <p className="text-4xl font-bold text-[#E5C64B]">100M</p>
                     <p className="text-sm text-gray-400">Total Supply</p>
                   </div>
                 </div>
@@ -347,7 +346,7 @@ export default function LandingPage() {
               },
               {
                 title: "Staking Platform",
-                description: "Multi-tier staking with rewards up to 300% APY for Diamond tier",
+                description: "Staking is not open yet",
                 icon: Lock,
                 link: "https://dao.tuttoken.pw/staking",
                 color: BRAND_COLORS.highlightTeal,
@@ -399,7 +398,7 @@ export default function LandingPage() {
               Ready to Join the <span className="text-[#E5C64B]">Revolution</span>?
             </h2>
             <p className="text-xl text-gray-300 mb-10">
-              Start participating in governance, earn rewards through staking, and help shape the future of decentralized finance.
+              Start participating in governance, and help shape the future of decentralized finance.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
