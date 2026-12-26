@@ -8,7 +8,6 @@ import {
   Vote,
   TrendingUp,
   ArrowRight,
-  ExternalLink,
   BookOpen,
   Target,
   Globe,
@@ -55,12 +54,12 @@ const features = [
   {
     icon: BookOpen,
     title: "Learn & Earn",
-    description: "Complete training modules and earn TUT rewards through our educational platform.",
+    description: "Training rewards are not open yet.",
   },
   {
     icon: Target,
     title: "Task Bounties",
-    description: "Contribute to the ecosystem and earn TUT by completing L.O.E tasks and bounties.",
+    description: "Task and bounty rewards are not open yet.",
   },
 ];
 
@@ -100,14 +99,13 @@ export default function LandingPage() {
               <a href="#features" className="text-gray-300 hover:text-[#E5C64B] transition-colors">Features</a>
               <a href="#tokenomics" className="text-gray-300 hover:text-[#E5C64B] transition-colors">Tokenomics</a>
               <a href="#ecosystem" className="text-gray-300 hover:text-[#E5C64B] transition-colors">Ecosystem</a>
-              <a href="https://dao.tuttoken.pw" className="text-gray-300 hover:text-[#E5C64B] transition-colors">DAO</a>
             </div>
             <div className="flex items-center gap-4">
               <a
-                href="https://dao.tuttoken.pw"
+                href="https://github.com/Tolani-Corp/TolaniEcosystemDAO"
                 className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#E5C64B] to-[#c9a93f] text-[#004D4D] font-semibold hover:shadow-lg hover:shadow-[#E5C64B]/25 transition-all"
               >
-                Launch App
+                View on GitHub
               </a>
             </div>
           </div>
@@ -156,17 +154,17 @@ export default function LandingPage() {
 
             {/* Subtitle */}
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10">
-              Governance, staking, rewards, and DeFi — all powered by TUT. 
-              Join the decentralized ecosystem shaping the future of community-driven finance.
+              Governance for the Tolani Ecosystem, powered by TUT.
+              Staking and rewards are not open yet.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
               <a
-                href="https://dao.tuttoken.pw"
+                href="https://github.com/Tolani-Corp/TolaniEcosystemDAO"
                 className="group px-8 py-4 rounded-xl bg-gradient-to-r from-[#E5C64B] to-[#c9a93f] text-[#004D4D] font-bold text-lg hover:shadow-xl hover:shadow-[#E5C64B]/30 transition-all flex items-center gap-2"
               >
-                Enter DAO
+                View on GitHub
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
@@ -219,7 +217,7 @@ export default function LandingPage() {
           >
             <h2 className="text-4xl font-bold text-[#E5C64B] mb-4">Ecosystem Features</h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              TUT powers a complete decentralized ecosystem with governance, staking, and rewards
+              TUT is built for governance. Staking and rewards are not open yet.
             </p>
           </motion.div>
 
@@ -339,34 +337,30 @@ export default function LandingPage() {
             {[
               {
                 title: "Tolani DAO",
-                description: "Decentralized governance platform for community proposals and voting",
+                description: "Community proposals and voting",
                 icon: Vote,
-                link: "https://dao.tuttoken.pw",
                 color: BRAND_COLORS.gold,
               },
               {
                 title: "Staking Platform",
                 description: "Staking is not open yet",
                 icon: Lock,
-                link: "https://dao.tuttoken.pw/staking",
                 color: BRAND_COLORS.highlightTeal,
               },
               {
                 title: "Training Hub",
-                description: "Learn and earn through educational modules and certifications",
+                description: "Educational modules and certifications. Not open yet.",
                 icon: BookOpen,
-                link: "https://dao.tuttoken.pw/training",
                 color: BRAND_COLORS.circuit,
               },
             ].map((item, index) => (
-              <motion.a
+              <motion.div
                 key={item.title}
-                href={item.link}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group p-8 rounded-2xl bg-gradient-to-br from-[#004D4D]/30 to-[#007373]/10 border border-[#007373]/30 hover:border-[#E5C64B]/40 transition-all hover:shadow-2xl hover:shadow-[#007373]/20 hover:-translate-y-1"
+                className="group p-8 rounded-2xl bg-gradient-to-br from-[#004D4D]/30 to-[#007373]/10 border border-[#007373]/30 "
               >
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
@@ -376,10 +370,9 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-2">
                   {item.title}
-                  <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#E5C64B] transition-colors" />
                 </h3>
                 <p className="text-gray-400">{item.description}</p>
-              </motion.a>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -402,14 +395,7 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="https://dao.tuttoken.pw"
-                className="group px-10 py-4 rounded-xl bg-gradient-to-r from-[#E5C64B] to-[#c9a93f] text-[#004D4D] font-bold text-lg hover:shadow-xl hover:shadow-[#E5C64B]/30 transition-all flex items-center gap-2"
-              >
-                Launch App
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="https://docs.tuttoken.pw"
+                href="https://github.com/Tolani-Corp/TolaniEcosystemDAO#readme"
                 className="px-10 py-4 rounded-xl border-2 border-[#E5C64B]/50 text-[#E5C64B] font-bold text-lg hover:bg-[#E5C64B]/10 transition-all"
               >
                 Read Docs
@@ -422,7 +408,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="py-12 border-t border-[#007373]/20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-12">
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
@@ -436,26 +422,15 @@ export default function LandingPage() {
               </div>
               <p className="text-gray-400 text-sm max-w-md">
                 TUT is the native governance and utility token of the Tolani Ecosystem, 
-                enabling decentralized decision-making, staking rewards, and community incentives.
+                built for decentralized decision-making. Staking and rewards are not open yet.
               </p>
-            </div>
-
-            {/* Links */}
-            <div>
-              <h4 className="font-bold text-white mb-4">Ecosystem</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="https://dao.tuttoken.pw" className="text-gray-400 hover:text-[#E5C64B] transition-colors">DAO Governance</a></li>
-                <li><a href="https://dao.tuttoken.pw/staking" className="text-gray-400 hover:text-[#E5C64B] transition-colors">Staking</a></li>
-                <li><a href="https://dao.tuttoken.pw/training" className="text-gray-400 hover:text-[#E5C64B] transition-colors">Training</a></li>
-                <li><a href="https://dao.tuttoken.pw/bounties" className="text-gray-400 hover:text-[#E5C64B] transition-colors">Bounties</a></li>
-              </ul>
             </div>
 
             {/* Resources */}
             <div>
               <h4 className="font-bold text-white mb-4">Resources</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="https://docs.tuttoken.pw" className="text-gray-400 hover:text-[#E5C64B] transition-colors">Documentation</a></li>
+                <li><a href="https://github.com/Tolani-Corp/TolaniEcosystemDAO#readme" className="text-gray-400 hover:text-[#E5C64B] transition-colors">Documentation</a></li>
                 <li><a href="https://github.com/Tolani-Corp" className="text-gray-400 hover:text-[#E5C64B] transition-colors">GitHub</a></li>
                 <li><a href={tutTokenUrl} className="text-gray-400 hover:text-[#E5C64B] transition-colors">Token Contract</a></li>
               </ul>
