@@ -410,6 +410,7 @@
         
         .chart-container {
             position: relative;
+            width: 100%;
             max-width: 400px;
             margin: 0 auto;
         }
@@ -630,14 +631,14 @@
             </div>
             <div class="stats-grid animate-in delay-4">
                 <div class="stat-card">
-                    <div class="stat-value">1,000,000,000</div>
+                    <div class="stat-value">100,000,000</div>
                     <div class="stat-suffix">TUT</div>
                     <div class="stat-label">Total Supply</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">Up to 300%</div>
+                    <div class="stat-value">Not open yet</div>
                     <div class="stat-suffix"></div>
-                    <div class="stat-label">Staking APY</div>
+                    <div class="stat-label">Staking</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">1 TUT</div>
@@ -669,7 +670,7 @@
                 <div class="feature-card">
                     <div class="feature-icon">💰</div>
                     <h3>Multi-Tier Staking</h3>
-                    <p>Earn rewards through flexible staking tiers. From Flexible to Diamond, choose your commitment level.</p>
+                    <p>Staking is not open yet.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🛡️</div>
@@ -705,30 +706,24 @@
             <div class="tokenomics-content">
                 <div class="chart-container">
                     <svg viewBox="0 0 100 100" style="transform: rotate(-90deg);">
-                        <!-- Training Rewards 15% -->
+                        <!-- DAO Treasury 40% -->
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#E5C64B" stroke-width="16" 
-                                stroke-dasharray="37.7 251" stroke-dashoffset="0"/>
-                        <!-- Task Bounties 10% -->
+                                stroke-dasharray="100.4 251" stroke-dashoffset="0.0"/>
+                        <!-- Team & Advisors 20% -->
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#007373" stroke-width="16" 
-                                stroke-dasharray="25.1 251" stroke-dashoffset="-37.7"/>
-                        <!-- Ecosystem Grants 20% -->
+                                stroke-dasharray="50.2 251" stroke-dashoffset="-100.4"/>
+                        <!-- Ecosystem Development 15% -->
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#00AFAF" stroke-width="16" 
-                                stroke-dasharray="50.2 251" stroke-dashoffset="-62.8"/>
-                        <!-- Community Incentives 15% -->
+                                stroke-dasharray="37.6 251" stroke-dashoffset="-150.6"/>
+                        <!-- Community Rewards 15% -->
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#00CED1" stroke-width="16" 
-                                stroke-dasharray="37.7 251" stroke-dashoffset="-113"/>
-                        <!-- Reserve 10% -->
+                                stroke-dasharray="37.6 251" stroke-dashoffset="-188.3"/>
+                        <!-- Liquidity Provision 10% -->
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#20B2AA" stroke-width="16" 
-                                stroke-dasharray="25.1 251" stroke-dashoffset="-150.7"/>
-                        <!-- Tolani Foundation 15% -->
-                        <circle cx="50" cy="50" r="40" fill="none" stroke="#004D4D" stroke-width="16" 
-                                stroke-dasharray="37.7 251" stroke-dashoffset="-175.8"/>
-                        <!-- Liquidity & Staking 15% -->
-                        <circle cx="50" cy="50" r="40" fill="none" stroke="#008B8B" stroke-width="16" 
-                                stroke-dasharray="37.7 251" stroke-dashoffset="-213.5"/>
+                                stroke-dasharray="25.1 251" stroke-dashoffset="-225.9"/>
                     </svg>
                     <div class="chart-center">
-                        <div class="value">1B</div>
+                        <div class="value">100M</div>
                         <div class="label">Total Supply</div>
                     </div>
                 </div>
@@ -736,51 +731,37 @@
                     <div class="legend-item">
                         <div class="legend-left">
                             <div class="legend-color" style="background: #E5C64B;"></div>
-                            <span class="legend-name">Training Rewards</span>
+                            <span class="legend-name">DAO Treasury</span>
                         </div>
-                        <span class="legend-value">15%</span>
+                        <span class="legend-value">40%</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-left">
                             <div class="legend-color" style="background: #007373;"></div>
-                            <span class="legend-name">Task Bounties</span>
-                        </div>
-                        <span class="legend-value">10%</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-left">
-                            <div class="legend-color" style="background: #00AFAF;"></div>
-                            <span class="legend-name">Ecosystem Grants</span>
+                            <span class="legend-name">Team & Advisors</span>
                         </div>
                         <span class="legend-value">20%</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-left">
+                            <div class="legend-color" style="background: #00AFAF;"></div>
+                            <span class="legend-name">Ecosystem Development</span>
+                        </div>
+                        <span class="legend-value">15%</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-left">
                             <div class="legend-color" style="background: #00CED1;"></div>
-                            <span class="legend-name">Community Incentives</span>
+                            <span class="legend-name">Community Rewards</span>
                         </div>
                         <span class="legend-value">15%</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-left">
                             <div class="legend-color" style="background: #20B2AA;"></div>
-                            <span class="legend-name">Reserve</span>
+                            <span class="legend-name">Liquidity Provision</span>
                         </div>
                         <span class="legend-value">10%</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-left">
-                            <div class="legend-color" style="background: #004D4D;"></div>
-                            <span class="legend-name">Tolani Foundation</span>
-                        </div>
-                        <span class="legend-value">15%</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-left">
-                            <div class="legend-color" style="background: #008B8B;"></div>
-                            <span class="legend-name">Liquidity & Staking</span>
-                        </div>
-                        <span class="legend-value">15%</span>
                     </div>
                 </div>
             </div>
@@ -792,7 +773,7 @@
         <div class="cta-bg"></div>
         <div class="cta-content">
             <h2>Ready to Join the <span>Revolution</span>?</h2>
-            <p>Start participating in governance, earn rewards through staking, and help shape the future of decentralized finance.</p>
+            <p>Start participating in governance, and help shape the future of decentralized finance.</p>
             <div class="hero-buttons">
                 <a href="https://dao.tuttoken.pw" class="btn-primary btn-large">Launch App →</a>
                 <a href="https://docs.tuttoken.pw" class="btn-secondary btn-large">Read Docs</a>

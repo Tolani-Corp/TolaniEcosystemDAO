@@ -21,7 +21,7 @@ const TOKEN_CONFIG = {
   decimals: 18,
   
   // Supply Configuration (100M cap)
-  initialSupply: ethers.parseEther("50000000"),  // 50M TUT
+  initialSupply: ethers.parseEther("100000000"), // all minted on Ethereum
   maxCap: ethers.parseEther("100000000"),        // 100M TUT
   
   // Phase definitions
@@ -54,7 +54,7 @@ const LIQUIDITY_CONFIG = {
   },
   
   get initialFDV() {
-    return 50000000 * this.tutPrice;  // ~$625K FDV
+    return 100000000 * this.tutPrice;  // ~$1.25M FDV
   },
   
   // Pool configuration (Uniswap V3)
@@ -66,124 +66,44 @@ const LIQUIDITY_CONFIG = {
 };
 
 // ============================================================
-// BOOTSTRAP PHASE ALLOCATION (50M TUT)
+// ALLOCATION (Operating Agreement v1.0, section 3.4)
+// All 100M TUT already exist, so each share is a transfer of
+// existing tokens. Change these only by amending the agreement.
 // ============================================================
 
-const BOOTSTRAP_ALLOCATION = {
-  // 1. Staking Rewards Pool (PRIMARY BOOTSTRAP UTILITY)
-  stakingRewards: {
-    amount: ethers.parseEther("10000000"),  // 10M TUT (20%)
-    percentage: 20,
-    purpose: "Primary bootstrap utility - governance participation rewards",
-    vestingMonths: 0,  // Available for staking rewards distribution
-    releaseSchedule: "Distributed over 24+ months based on staking activity",
-  },
-  
-  // 2. DAO Treasury
+const ALLOCATION = {
   daoTreasury: {
-    amount: ethers.parseEther("12500000"),  // 12.5M TUT (25%)
-    percentage: 25,
-    purpose: "Governance-controlled treasury for ecosystem development",
-    vestingMonths: 0,  // Immediately available, controlled by DAO
-    releaseSchedule: "Released via governance proposals only",
-  },
-  
-  // 3. Tolani Foundation
-  foundation: {
-    amount: ethers.parseEther("10000000"),  // 10M TUT (20%)
-    percentage: 20,
-    purpose: "Long-term ecosystem sustainability and development",
-    vestingMonths: 48,  // 4-year vesting
-    cliffMonths: 12,    // 1-year cliff
-    releaseSchedule: "Linear vesting after 12-month cliff",
-  },
-  
-  // 4. Team & Advisors
-  team: {
-    amount: ethers.parseEther("5000000"),  // 5M TUT (10%)
-    percentage: 10,
-    purpose: "Core team compensation and advisor allocation",
-    vestingMonths: 48,  // 4-year vesting
-    cliffMonths: 12,    // 1-year cliff
-    releaseSchedule: "Linear vesting after 12-month cliff",
-  },
-  
-  // 5. Community Distribution
-  community: {
-    amount: ethers.parseEther("5000000"),  // 5M TUT (10%)
-    percentage: 10,
-    purpose: "Airdrops, early contributors, community building",
-    vestingMonths: 0,  // Distributed based on contribution
-    releaseSchedule: "Milestone-based distribution to contributors",
-  },
-  
-  // 6. Ecosystem Grants
-  grants: {
-    amount: ethers.parseEther("4000000"),  // 4M TUT (8%)
-    percentage: 8,
-    purpose: "Protocol integrations, partnerships, developer incentives",
-    vestingMonths: 0,  // Available for grants program
-    releaseSchedule: "Released via grants committee approval",
-  },
-  
-  // 7. Liquidity Pools
-  liquidity: {
-    amount: ethers.parseEther("2000000"),  // 2M TUT (4%)
-    percentage: 4,
-    purpose: "DEX liquidity for token accessibility",
-    vestingMonths: 0,  // Deployed to liquidity pools
-    releaseSchedule: "Deployed to Uniswap/DEX at staking launch",
-  },
-  
-  // 8. Operations Reserve
-  operations: {
-    amount: ethers.parseEther("1500000"),  // 1.5M TUT (3%)
-    percentage: 3,
-    purpose: "Gasless onboarding subsidies, emergency reserves",
-    vestingMonths: 0,  // Available for operations
-    releaseSchedule: "Used for operational needs as required",
-  },
-};
-
-// ============================================================
-// GROWTH PHASE ALLOCATION (50M TUT - Future Minting)
-// ============================================================
-
-const GROWTH_ALLOCATION = {
-  // Training & ESG Rewards
-  trainingESG: {
-    maxAmount: ethers.parseEther("20000000"),  // 20M TUT (40%)
+    label: "DAO Treasury",
+    amount: ethers.parseEther("40000000"),
     percentage: 40,
-    purpose: "Training completion rewards, ESG incentives",
-    trigger: "When training platform and ESG programs launch",
-    estimatedLaunch: "2027",
+    releaseSchedule: "Released by governance proposal only",
   },
-  
-  // Task Bounties (L.O.E)
-  bounties: {
-    maxAmount: ethers.parseEther("15000000"),  // 15M TUT (30%)
-    percentage: 30,
-    purpose: "Task completion, bounty programs, contributor rewards",
-    trigger: "When L.O.E bounty system is active",
-    estimatedLaunch: "2027",
-  },
-  
-  // Additional Staking Rewards
-  additionalStaking: {
-    maxAmount: ethers.parseEther("10000000"),  // 10M TUT (20%)
+  team: {
+    label: "Team & Advisors",
+    amount: ethers.parseEther("20000000"),
     percentage: 20,
-    purpose: "Extended staking rewards if bootstrap pool depletes",
-    trigger: "If staking pool drops below 2M TUT threshold",
-    estimatedLaunch: "2028+",
+    // The agreement says "vested"; these terms are the project's earlier plan.
+    cliffMonths: 12,
+    vestingMonths: 48,
+    releaseSchedule: "Linear vesting after a 12-month cliff",
   },
-  
-  // Ecosystem Growth
-  ecosystemGrowth: {
-    maxAmount: ethers.parseEther("5000000"),  // 5M TUT (10%)
+  ecosystem: {
+    label: "Ecosystem Development",
+    amount: ethers.parseEther("15000000"),
+    percentage: 15,
+    releaseSchedule: "Grants approved by governance",
+  },
+  community: {
+    label: "Community Rewards",
+    amount: ethers.parseEther("15000000"),
+    percentage: 15,
+    releaseSchedule: "Campaigns approved by governance",
+  },
+  liquidity: {
+    label: "Liquidity Provision",
+    amount: ethers.parseEther("10000000"),
     percentage: 10,
-    purpose: "Strategic partnerships, expansion initiatives",
-    trigger: "DAO governance approval required",
-    estimatedLaunch: "As needed",
+    releaseSchedule: "Held until legal review clears liquidity",
   },
 };
 
@@ -289,25 +209,15 @@ const WALLETS = {
 // ============================================================
 
 function validateAllocations() {
-  const bootstrapTotal = Object.values(BOOTSTRAP_ALLOCATION)
+  const total = Object.values(ALLOCATION)
     .reduce((sum, cat) => sum + BigInt(cat.amount), 0n);
-  
-  const growthTotal = Object.values(GROWTH_ALLOCATION)
-    .reduce((sum, cat) => sum + BigInt(cat.maxAmount), 0n);
-  
-  const expectedBootstrap = TOKEN_CONFIG.initialSupply;
-  const expectedGrowth = TOKEN_CONFIG.maxCap - TOKEN_CONFIG.initialSupply;
-  
+
   console.log("\n📊 Allocation Validation:");
-  console.log(`  Bootstrap Total: ${ethers.formatEther(bootstrapTotal)} TUT`);
-  console.log(`  Expected:        ${ethers.formatEther(expectedBootstrap)} TUT`);
-  console.log(`  Match: ${bootstrapTotal === expectedBootstrap ? "✅" : "❌"}`);
-  
-  console.log(`\n  Growth Total:    ${ethers.formatEther(growthTotal)} TUT`);
-  console.log(`  Expected:        ${ethers.formatEther(expectedGrowth)} TUT`);
-  console.log(`  Match: ${growthTotal === expectedGrowth ? "✅" : "❌"}`);
-  
-  return bootstrapTotal === expectedBootstrap && growthTotal === expectedGrowth;
+  console.log(`  Allocated: ${ethers.formatEther(total)} TUT`);
+  console.log(`  Max Cap:   ${ethers.formatEther(TOKEN_CONFIG.maxCap)} TUT`);
+  console.log(`  Match: ${total === TOKEN_CONFIG.maxCap ? "✅" : "❌"}`);
+
+  return total === TOKEN_CONFIG.maxCap;
 }
 
 function printSummary() {
@@ -328,14 +238,9 @@ function printSummary() {
   console.log(`  ETH Required:   ~${LIQUIDITY_CONFIG.ethRequired.toFixed(2)} ETH`);
   console.log(`  Initial FDV:    $${LIQUIDITY_CONFIG.initialFDV.toLocaleString()}`);
   
-  console.log("\n🏗️ BOOTSTRAP ALLOCATION (50M TUT)");
-  Object.entries(BOOTSTRAP_ALLOCATION).forEach(([key, val]) => {
-    console.log(`  ${key.padEnd(16)} ${ethers.formatEther(val.amount).padStart(12)} TUT (${val.percentage}%)`);
-  });
-  
-  console.log("\n🌱 GROWTH ALLOCATION (50M TUT - Future)");
-  Object.entries(GROWTH_ALLOCATION).forEach(([key, val]) => {
-    console.log(`  ${key.padEnd(16)} ${ethers.formatEther(val.maxAmount).padStart(12)} TUT (${val.percentage}%)`);
+  console.log("\n🏗️ ALLOCATION (Operating Agreement)");
+  Object.values(ALLOCATION).forEach((val) => {
+    console.log(`  ${val.label.padEnd(22)} ${ethers.formatEther(val.amount).padStart(12)} TUT (${val.percentage}%)`);
   });
   
   console.log("\n📅 KEY MILESTONES");
@@ -353,8 +258,7 @@ function printSummary() {
 module.exports = {
   TOKEN_CONFIG,
   LIQUIDITY_CONFIG,
-  BOOTSTRAP_ALLOCATION,
-  GROWTH_ALLOCATION,
+  ALLOCATION,
   STAKING_TIERS,
   TIMELINE,
   WALLETS,

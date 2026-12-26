@@ -32,7 +32,7 @@
 # Check current status:
 # npx hardhat run scripts/tokenomics/status.js --network sepolia
 
-# Mint initial supply (50M TUT):
+# Mint supply on a fresh test token (mainnet supply is already minted):
 # npx hardhat run scripts/tokenomics/mint-initial-supply.js --network sepolia
 
 # Initialize allocation pools:
@@ -79,9 +79,16 @@
 # ============================================================
 
 # Token:
-#   Initial Supply: 50,000,000 TUT
+#   Supply:         100,000,000 TUT (all minted on Ethereum)
 #   Max Cap:        100,000,000 TUT
 #   Initial Price:  ~$0.0125 per TUT
+
+# Allocation (Operating Agreement v1.0, section 3.4):
+#   DAO Treasury           40,000,000 (40%)
+#   Team & Advisors        20,000,000 (20%)
+#   Ecosystem Development  15,000,000 (15%)
+#   Community Rewards      15,000,000 (15%)
+#   Liquidity Provision    10,000,000 (10%)
 
 # Liquidity:
 #   Target USD:     $25,000 (range: $20K-$30K)

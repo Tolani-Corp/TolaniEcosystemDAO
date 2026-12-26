@@ -14,7 +14,7 @@
 
 const { ethers } = require("hardhat");
 const { 
-  BOOTSTRAP_ALLOCATION,
+  ALLOCATION,
   STAKING_TIERS,
   LIQUIDITY_CONFIG,
 } = require("./config");
@@ -39,6 +39,7 @@ const STAKING_ACTIVATION_PREREQUISITES = [
   "Listo online and operational",
   "DAO UI complete",
   "Fresh governance decision for staking reward amount and duration",
+  "A replacement StakingPool (the deployed one is not ready for use)",
 ];
 
 async function main() {
@@ -159,9 +160,8 @@ async function main() {
   console.log(`   Daily Rate:   ~${ethers.formatEther(rewardRate * 86400n)} TUT/day`);
   
   console.log(`\n📋 Summary:`);
-  console.log(`   Total Staking Budget:    ${ethers.formatEther(BOOTSTRAP_ALLOCATION.stakingRewards.amount)} TUT`);
+  console.log(`   Community Rewards share: ${ethers.formatEther(ALLOCATION.community.amount)} TUT`);
   console.log(`   Initial Pool Funding:    ${ethers.formatEther(STAKING_CONFIG.initialRewards)} TUT`);
-  console.log(`   Remaining for Future:    ${ethers.formatEther(BOOTSTRAP_ALLOCATION.stakingRewards.amount - STAKING_CONFIG.initialRewards)} TUT`);
 }
 
 main()

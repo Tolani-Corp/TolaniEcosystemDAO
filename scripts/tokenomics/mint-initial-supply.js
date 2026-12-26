@@ -3,8 +3,9 @@
  * TUT Initial Minting Script
  * Tolani Ecosystem DAO
  * 
- * This script mints the initial 50M TUT supply and distributes
- * to the bootstrap allocation recipients.
+ * Mints any unminted supply on a fresh test deployment and splits it
+ * as the operating agreement does. All 100M TUT are already minted
+ * on Ethereum, so there is nothing to mint there.
  * 
  * Usage:
  *   npx hardhat run scripts/tokenomics/mint-initial-supply.js --network <network>
@@ -18,7 +19,7 @@
 const { ethers } = require("hardhat");
 const { 
   TOKEN_CONFIG, 
-  BOOTSTRAP_ALLOCATION, 
+  ALLOCATION, 
   WALLETS,
   validateAllocations,
   printSummary,
@@ -97,6 +98,12 @@ async function main() {
     return;
   }
   
+  // The distribution below is the whole split, so it only fits an unminted token.
+  if (currentSupply !== 0n) {
+    console.error("\n❌ Some supply already exists. Transfer it by governance instead of minting the full split.");
+    process.exit(1);
+  }
+  
   console.log(`\n📊 Minting Plan:`);
   console.log(`   To Mint: ${ethers.formatEther(toMint)} TUT`);
   
@@ -104,16 +111,11 @@ async function main() {
   console.log(`\n📦 Distribution Plan:`);
   console.log("─".repeat(50));
   
-  const distributions = [
-    { name: "Staking Rewards Pool", amount: BOOTSTRAP_ALLOCATION.stakingRewards.amount, wallet: wallets.treasury },
-    { name: "DAO Treasury", amount: BOOTSTRAP_ALLOCATION.daoTreasury.amount, wallet: wallets.treasury },
-    { name: "Tolani Foundation", amount: BOOTSTRAP_ALLOCATION.foundation.amount, wallet: wallets.gnosisSafe },
-    { name: "Team & Advisors", amount: BOOTSTRAP_ALLOCATION.team.amount, wallet: wallets.gnosisSafe },
-    { name: "Community", amount: BOOTSTRAP_ALLOCATION.community.amount, wallet: wallets.treasury },
-    { name: "Ecosystem Grants", amount: BOOTSTRAP_ALLOCATION.grants.amount, wallet: wallets.treasury },
-    { name: "Liquidity", amount: BOOTSTRAP_ALLOCATION.liquidity.amount, wallet: wallets.treasury },
-    { name: "Operations", amount: BOOTSTRAP_ALLOCATION.operations.amount, wallet: wallets.treasury },
-  ];
+  const distributions = Object.entries(ALLOCATION).map(([key, share]) => ({
+    name: share.label,
+    amount: share.amount,
+    wallet: key === "team" ? wallets.gnosisSafe : wallets.treasury,
+  }));
   
   distributions.forEach(d => {
     console.log(`   ${d.name.padEnd(22)} ${ethers.formatEther(d.amount).padStart(14)} TUT → ${d.wallet.slice(0, 10)}...`);

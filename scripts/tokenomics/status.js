@@ -11,7 +11,7 @@
  */
 
 const { ethers } = require("hardhat");
-const { TOKEN_CONFIG, LIQUIDITY_CONFIG, BOOTSTRAP_ALLOCATION } = require("./config");
+const { TOKEN_CONFIG, LIQUIDITY_CONFIG } = require("./config");
 
 // Pool categories
 const Category = {
@@ -269,7 +269,7 @@ async function main() {
   checks.push({
     name: "Initial supply minted",
     pass: initialMinted,
-    detail: initialMinted ? "50M TUT" : `Only ${ethers.formatEther(totalSupply)} TUT`,
+    detail: initialMinted ? `${ethers.formatEther(TOKEN_CONFIG.initialSupply)} TUT` : `Only ${ethers.formatEther(totalSupply)} TUT`,
   });
   
   console.log(`\n`);

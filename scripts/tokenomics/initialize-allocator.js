@@ -11,7 +11,6 @@
  */
 
 const { ethers } = require("hardhat");
-const { BOOTSTRAP_ALLOCATION } = require("./config");
 
 // Pool categories (must match TokenAllocator.sol enum)
 const Category = {
@@ -23,7 +22,9 @@ const Category = {
   TOLANI_FOUNDATION: 5,
 };
 
-// Pool configurations with limits
+// Pool configurations with limits.
+// These Sepolia test pools predate the operating agreement split in config.js.
+// TokenAllocator's categories cannot express that split, so do not reuse them on mainnet.
 const POOL_CONFIG = [
   {
     category: Category.TRAINING_REWARDS,
