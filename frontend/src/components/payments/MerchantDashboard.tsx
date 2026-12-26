@@ -105,6 +105,7 @@ export default function MerchantDashboard() {
         formData.acceptsTUT,
         formData.metadataURI.trim(),
       ],
+      chainId: pos.chainId,
     });
   };
 

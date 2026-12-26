@@ -4,6 +4,9 @@ import { CHAIN_IDS } from "@/config/contracts";
 
 export const ZERO_BYTES32 = `0x${"0".repeat(64)}` as `0x${string}`;
 
+// The payments page takes approvals, payments, registrations and QR codes only for
+// chains listed here. Base mainnet is left out because MerchantRegistry and
+// PaymentProcessor are not deployed there; add it only once both have code.
 export const POS_CHAINS = {
   [CHAIN_IDS.BASE_SEPOLIA]: {
     chainId: CHAIN_IDS.BASE_SEPOLIA,
@@ -13,15 +16,6 @@ export const POS_CHAINS = {
     paymentProcessor: "0x6A0e297A0116dDeaaa5d1F8a8f6372cC8a7843e1" as `0x${string}`,
     uTUT: "0xf4758a12583F424B65CC860A2ff3D3B501cf591C" as `0x${string}`,
     TUT: "0x05AbCD77f178cF43E561091f263Eaa66353Dce87" as `0x${string}`,
-  },
-  [CHAIN_IDS.BASE]: {
-    chainId: CHAIN_IDS.BASE,
-    chainName: "Base",
-    explorerUrl: "https://basescan.org",
-    merchantRegistry: "0xE9A1Dd9f175c28C954F961A5eec07D116F1359F3" as `0x${string}`,
-    paymentProcessor: "0x51E2c780A513b9C9A76344d376711f603294a2f7" as `0x${string}`,
-    uTUT: "0x6D3205ba4066260ca4B94F9221c46b95B1eedcD4" as `0x${string}`,
-    TUT: "0xAf7e938741a720508897Bf3a13538f6713A337A4" as `0x${string}`,
   },
 } as const;
 
@@ -212,12 +206,11 @@ export interface PosQrPayload {
 }
 
 export function getPosConfig(chainId?: number) {
-  if (chainId === CHAIN_IDS.BASE) return POS_CHAINS[CHAIN_IDS.BASE];
-  return POS_CHAINS[CHAIN_IDS.BASE_SEPOLIA];
+  return POS_CHAINS[isPosChain(chainId) ? chainId : CHAIN_IDS.BASE_SEPOLIA];
 }
 
 export function isPosChain(chainId?: number): chainId is PosChainId {
-  return chainId === CHAIN_IDS.BASE || chainId === CHAIN_IDS.BASE_SEPOLIA;
+  return chainId !== undefined && chainId in POS_CHAINS;
 }
 
 export function getPosTokenAddress(chainId: number | undefined, token: PosTokenSymbol) {
@@ -233,7 +226,7 @@ export function parsePosQrPayload(rawValue: string): PosQrPayload | null {
     const parsed = JSON.parse(rawValue) as Partial<PosQrPayload>;
     if (parsed.schema !== "tolani-pos-payment" || parsed.version !== 1) return null;
     if (!parsed.merchantId || !isValidBytes32(parsed.merchantId)) return null;
-    if (parsed.chainId !== CHAIN_IDS.BASE && parsed.chainId !== CHAIN_IDS.BASE_SEPOLIA) return null;
+    if (!isPosChain(parsed.chainId)) return null;
     if (parsed.token !== "uTUT" && parsed.token !== "TUT") return null;
     if (!parsed.amount || Number(parsed.amount) <= 0) return null;
     if (!parsed.orderId || !isValidBytes32(parsed.orderId)) return null;

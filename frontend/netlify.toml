@@ -1,7 +1,8 @@
 # Netlify config for TolaniDAO Next.js frontend (static export)
 [build]
   command = "pnpm run build"
-  publish = "out"
+  # next.config.ts sets distDir, so the static export is written there rather than to "out".
+  publish = ".next-local"
 
 [[redirects]]
   from = "/*"

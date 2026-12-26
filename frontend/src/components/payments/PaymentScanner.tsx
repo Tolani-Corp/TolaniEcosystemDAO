@@ -280,6 +280,7 @@ export default function PaymentScanner() {
       abi: ERC20_POS_ABI,
       functionName: "approve",
       args: [pos.paymentProcessor, maxUint256],
+      chainId: pos.chainId,
     });
   };
 
@@ -291,6 +292,7 @@ export default function PaymentScanner() {
       abi: PAYMENT_PROCESSOR_ABI,
       functionName: "pay",
       args: [merchantId, tokenAddress, parsedAmount, orderId, paymentMemo],
+      chainId: pos.chainId,
     });
   };
 
